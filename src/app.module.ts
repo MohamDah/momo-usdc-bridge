@@ -13,6 +13,7 @@ import { MomoModule } from './momo/momo.module';
     HttpModule.register({
       timeout: 5000,
       maxRedirects: 5,
+      global: true,
     }),
     MomoModule,
   ],
