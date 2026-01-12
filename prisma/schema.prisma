@@ -14,8 +14,28 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  name  String?
+enum TransactionStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+}
+
+model Transaction {
+  id              String            @id @default(uuid())
+  referenceId     String            @unique // MTN X-Reference-Id
+  
+  // Amount and recipient
+  amount          Decimal           @db.Decimal(18, 2) // RWF amount
+  recipientPhone  String            // 250780000000 format
+  
+  // Status
+  status          TransactionStatus @default(PENDING)
+  errorMessage    String?           // If failed
+  
+  // Timestamps
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  
+  @@index([status])
+  @@index([recipientPhone])
 }
