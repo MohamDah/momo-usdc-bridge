@@ -5,6 +5,7 @@ import { ConfigModule } from '@nestjs/config';
 import { PrismaModule } from './prisma/prisma.module';
 import { HttpModule } from '@nestjs/axios';
 import { MomoModule } from './momo/momo.module';
+import { PayoutModule } from './payout/payout.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { MomoModule } from './momo/momo.module';
       global: true,
     }),
     MomoModule,
+    PayoutModule,
   ],
   controllers: [AppController],
   providers: [AppService],
