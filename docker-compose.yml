@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: momo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: momouser
+      POSTGRES_PASSWORD: momopassword
+      POSTGRES_DB: momo-usdc
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U momouser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - momo-network
+
+  app:
+    image: mohamdah/momo-usdc-bridge:latest
+    container_name: momo-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    networks:
+      - momo-network
+
+networks:
+  momo-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
